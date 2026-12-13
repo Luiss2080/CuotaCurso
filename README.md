@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Rendición transparente: cada gasto con foto y cada familia ve su estado.
+
+**Para:** Cursos, promociones y juntas vecinales · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Grupos (curso, comité, junta) con cuota y período.
