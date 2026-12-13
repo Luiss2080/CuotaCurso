@@ -1,305 +1,209 @@
-# Especificación del MVP — CuotaCurso
+# Especificación — CuotaCurso
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que la directiva sepa quién pagó la cuota, en qué se gastó y cuánto queda, y que lo pueda mostrar a los padres.
+**Propuesta de valor:** Rendición transparente: cada gasto con foto y cada familia ve su estado.
 
-**Problema:** Las cuotas de cursos, comités y juntas se llevan en cuadernos o chats; hay dudas sobre quién pagó, no se sabe el saldo y rendir cuentas es un dolor de cabeza.
+**Cliente objetivo:** Cursos, promociones y juntas vecinales. **Usuario principal:** tesorero.
 
-**Cómo se resuelve hoy:** Cuaderno de tesorería, planillas y chats de WhatsApp.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Saber quién debe y cuánto.
+- Rendir cuentas con pruebas.
+- Que cada familia consulte sola.
+- Presentar la rendición en la reunión.
+- Cobrar a tiempo.
 
-**Usuario objetivo:** Tesorero de un curso de colegio, comité, junta vecinal o centro de estudiantes con 10 a 80 miembros.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Ver en una pantalla quién pagó y quién debe del período.
-- Registrar un gasto con su concepto en menos de 20 segundos.
-- Generar la rendición de cuentas en PDF sin planillas.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Cuotas y deudores.
+- Gastos con foto del respaldo.
+- Estado por familia (requiere servidor).
+- Informe en PDF.
+- Recordatorios.
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Grupos (curso, comité, junta) con cuota y período.
-- Miembros con teléfono y estado de pago.
-- Cobro de cuotas y lista de deudores con aviso por WhatsApp.
-- Gastos del grupo con concepto y monto.
-- Rendición de cuentas en PDF: ingresos, gastos y saldo.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Cada grupo define una cuota y un período (mensual, trimestral o único).
-- **RN-02** Al crear un período se genera una cuota pendiente por cada miembro activo.
-- **RN-03** Un miembro debe cuando su cuota del período está pendiente.
-- **RN-04** Saldo del grupo = total cobrado − total gastado.
-- **RN-05** Un gasto no puede dejar el saldo en negativo sin una confirmación explícita.
-- **RN-06** La rendición de cuentas lista ingresos, gastos y saldo del período elegido.
+### De la propuesta
+- **RP-01** Se admiten pagos parciales sin superar el monto.
+- **RP-02** Un gasto sin foto queda marcado sin respaldo.
+- **RP-03** No muestra las deudas de otras familias.
+- **RP-04** El saldo cuadra con ingresos menos gastos.
+- **RP-05** Al pagar todos se cancela el aviso.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Crear grupos con cuota y período
+### HU-01 — Cuotas y deudores
 
-**Como** tesorero **quiero** crear un grupo con su cuota y período **para** empezar a cobrar.
+**Como** tesorero **quiero** cuotas y deudores **para** saber quién debe y cuánto.
 
-**Fase:** 2 — Grupos y miembros
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando creo una cuota y marco pagos, entonces veo pagado y pendiente por familia.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Se admiten pagos parciales sin superar el monto».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** el formulario de grupo. **Cuando:** defino cuota 30 Bs mensual. **Entonces:** se crea el grupo y puedo agregar miembros.
-2. **Dado:** cuota vacía o 0. **Cuando:** intento guardar. **Entonces:** la app pide una cuota mayor a 0.
+### HU-02 — Gastos con foto del respaldo
 
-Criterios comunes a toda historia:
+**Como** tesorero **quiero** gastos con foto del respaldo **para** rendir cuentas con pruebas.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Cargar miembros
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro un gasto y tomo la foto, entonces la foto queda unida al gasto.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Un gasto sin foto queda marcado sin respaldo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** tesorero **quiero** agregar miembros con su teléfono **para** tener la lista de quienes pagan.
+### HU-03 — Estado por familia
 
-**Fase:** 2 — Grupos y miembros
+**Como** tesorero **quiero** estado por familia **para** que cada familia consulte sola.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-1. **Dado:** una lista de 25 miembros. **Cuando:** los agrego. **Entonces:** se genera su cuota pendiente en el período activo.
-2. **Dado:** un miembro nuevo a mitad de período. **Cuando:** lo agrego. **Entonces:** se le genera su cuota del período actual.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando una familia abre su enlace, entonces ve sus pagos y el saldo del grupo.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «No muestra las deudas de otras familias».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Informe en PDF
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** tesorero **quiero** informe en PDF **para** presentar la rendición en la reunión.
 
-### HU-03 — Cobrar cuotas y ver deudores
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** tesorero **quiero** marcar quién pagó y ver quién debe **para** cobrar a quienes faltan.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el informe del período, entonces muestra ingresos, gastos, saldo y deudores.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «El saldo cuadra con ingresos menos gastos».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Cuotas y deudores
+### HU-05 — Recordatorios
 
-**Criterios de aceptación:**
+**Como** tesorero **quiero** recordatorios **para** cobrar a tiempo.
 
-1. **Dado:** una cuota pendiente. **Cuando:** la marco pagada. **Entonces:** el total cobrado sube y el miembro sale de deudores.
-2. **Dado:** miembros con cuota pendiente. **Cuando:** abro Deudores. **Entonces:** veo la lista con el monto adeudado.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-04 — Avisar a deudores
-
-**Como** tesorero **quiero** avisar por WhatsApp a los deudores **para** recordarles sin llamar uno por uno.
-
-**Fase:** 3 — Cuotas y deudores
-
-**Criterios de aceptación:**
-
-1. **Dado:** un deudor con teléfono. **Cuando:** toco «Avisar». **Entonces:** se abre WhatsApp con el mensaje prellenado.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Registrar gastos
-
-**Como** tesorero **quiero** anotar gastos con concepto y monto **para** justificar el uso del dinero.
-
-**Fase:** 4 — Gastos del grupo
-
-**Criterios de aceptación:**
-
-1. **Dado:** un gasto de 200 Bs. **Cuando:** lo registro con concepto «Material de limpieza». **Entonces:** el saldo baja en 200 Bs.
-2. **Dado:** un gasto mayor al saldo. **Cuando:** intento guardarlo. **Entonces:** la app pide confirmación explícita por dejar saldo negativo.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-06 — Rendición de cuentas en PDF
-
-**Como** tesorero **quiero** generar la rendición del período **para** mostrar transparencia a los padres.
-
-**Fase:** 5 — Rendición de cuentas en PDF
-
-**Criterios de aceptación:**
-
-1. **Dado:** un período con ingresos y gastos. **Cuando:** toco «Rendición PDF». **Entonces:** se genera un PDF con ingresos, gastos y saldo y se abre el menú de compartir.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando una cuota está por vencer, entonces recibo un aviso con los pendientes.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Al pagar todos se cancela el aviso».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Cuotas y lista de deudores.
+- HU-02: Gasto con cámara y visor.
+- HU-03: Página de consulta por familia.
+- HU-04: Selector de período y compartir.
+- HU-05: Ajuste de días de aviso.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Grupos con saldo y deudores | Crear grupo |
-| Detalle de grupo | Pestañas Miembros, Cuotas, Gastos y Resumen | Abrir período, agregar miembro o gasto |
-| Miembros | Lista con estado de pago del período | Agregar, editar, dar de baja |
-| Cuotas y deudores | Estado por miembro y total adeudado | Marcar pagada, avisar |
-| Gastos | Lista con concepto, monto y fecha | Registrar gasto |
-| Rendición | Ingresos, gastos y saldo del período | Compartir PDF |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `grupos`
-
-Cada curso o comité con su cuota y período.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `cuota` | REAL | Obligatorio; Por defecto 0 |
-| `periodo` | TEXT | Obligatorio; Por defecto “mensual” |
-
-### `miembros`
-
-Integrantes con teléfono.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `grupo_id` | INTEGER | Obligatorio; Referencia a grupos (se borra en cascada) |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-
-### `cuotas`
-
-Cobro de cada período por miembro.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `miembro_id` | INTEGER | Obligatorio; Referencia a miembros (se borra en cascada) |
-| `periodo` | TEXT | Obligatorio |
-| `monto` | REAL | Obligatorio |
-| `fecha` | TEXT | Opcional |
-| `pagada` | INTEGER | Obligatorio; Por defecto 0 |
-
-### `gastos`
-
-Gastos del grupo con concepto.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `grupo_id` | INTEGER | Obligatorio; Referencia a grupos (se borra en cascada) |
-| `concepto` | TEXT | Obligatorio |
-| `monto` | REAL | Obligatorio |
-| `fecha` | TEXT | Obligatorio |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `grupos`, `miembros`, `cuotas`, `gastos`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Miembro que se retira a mitad de período: su cuota pagada se conserva y la pendiente se anula.
-- Cuota única (evento): un solo período sin repetición.
-- Pago parcial: se registra como pago por el monto y queda saldo pendiente en la cuota.
-- Cambio de la cuota: aplica desde el próximo período.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Se admiten pagos parciales sin superar el monto.
+- Un gasto sin foto queda marcado sin respaldo.
+- No muestra las deudas de otras familias.
+- El saldo cuadra con ingresos menos gastos.
+- Al pagar todos se cancela el aviso.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-print` | Generar PDF desde HTML | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-print | Generar PDF |
+| expo-sharing | Compartir archivos |
+| expo-camera | Fotos y lectura de códigos |
+| expo-notifications | Avisos locales |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Desconfianza de los padres | Rendición en PDF con detalle de ingresos y gastos. |
-| Teléfonos mal cargados | Normalización +591 y vista previa antes de abrir WhatsApp. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
+| Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en CuotaCurso |
-|---|---|
-| `grupos` | Cada curso o comité con su cuota y período. |
-| `miembros` | Integrantes con teléfono. |
-| `cuotas` | Cobro de cada período por miembro. |
-| `gastos` | Gastos del grupo con concepto. |
-| `grupos.periodo` | Valores: mensual, trimestral, unico |
+- **grupos**: tabla con nombre, cuota, periodo.
+- **miembros**: tabla con grupo id, nombre, telefono.
+- **cuotas**: tabla con miembro id, periodo, monto, fecha, pagada.
+- **gastos**: tabla con grupo id, concepto, monto, fecha.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Se admiten pagos parciales sin superar el monto. |
+| RP-02 | Un gasto sin foto queda marcado sin respaldo. |
+| RP-03 | No muestra las deudas de otras familias. |
+| RP-04 | El saldo cuadra con ingresos menos gastos. |
+| RP-05 | Al pagar todos se cancela el aviso. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Crear grupos con cuota y período | 2 | CP-01-1, CP-01-2 |
-| HU-02 Cargar miembros | 2 | CP-02-1, CP-02-2 |
-| HU-03 Cobrar cuotas y ver deudores | 3 | CP-03-1, CP-03-2 |
-| HU-04 Avisar a deudores | 3 | CP-04-1 |
-| HU-05 Registrar gastos | 4 | CP-05-1, CP-05-2 |
-| HU-06 Rendición de cuentas en PDF | 5 | CP-06-1 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Cuotas y lista de deudores | cuotas(grupo_id, concepto, monto, vence), pagos(cuota_id, miembro_id, monto) |
+| HU-02 | RP-02 | Gasto con cámara y visor | gastos(foto_uri) |
+| HU-03 | RP-03 | Página de consulta por familia | miembros(token) |
+| HU-04 | RP-04 | Selector de período y compartir | consulta sobre pagos y gastos |
+| HU-05 | RP-05 | Ajuste de días de aviso | cuotas(aviso_id) |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)

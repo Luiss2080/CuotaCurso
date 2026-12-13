@@ -1,264 +1,181 @@
-# Pantallas y flujos — CuotaCurso
+# Pantallas — CuotaCurso
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/cuotas-y-deudores.tsx  (HU-01, propuesta)
+├── app/gastos-foto-respaldo.tsx  (HU-02, propuesta)
+├── app/estado-familia.tsx  (HU-03, propuesta)
+├── app/informe-en-pdf.tsx  (HU-04, propuesta)
+└── app/recordatorios.tsx  (HU-05, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Detalle de grupo | `app/detalle-de-grupo.tsx` | Detalle |
-| Miembros | `app/miembros.tsx` | Lista / vista |
-| Cuotas y deudores | `app/cuotas-y-deudores.tsx` | Lista / vista |
-| Gastos | `app/gastos.tsx` | Lista / vista |
-| Rendición | `app/rendicion.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Grupos con saldo y deudores
-- **Acciones:** Crear grupo
+### HU-01 Cuotas y deudores — `app/cuotas-y-deudores.tsx`
 
-**Bosquejo**
+**Qué muestra:** Cuotas y lista de deudores.
+
+**Objetivo:** saber quién debe y cuánto.
 
 ```
 ┌──────────────────────────────┐
-│ CuotaCurso                   │
+│ ← Cuotas y deudores          │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Detalle de grupo         │
-│  ▸ Miembros                 │
-│  ▸ Cuotas y deudores        │
-│  ▸ Gastos                   │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** creo una cuota y marco pagos → veo pagado y pendiente por familia.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Grupos con saldo y deudores |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Se admiten pagos parciales sin superar el monto.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Gastos con foto del respaldo — `app/gastos-foto-respaldo.tsx`
 
-### 2.2 Detalle de grupo
+**Qué muestra:** Gasto con cámara y visor.
 
-- **Archivo:** `app/detalle-de-grupo.tsx`
-- **Qué muestra:** Pestañas Miembros, Cuotas, Gastos y Resumen
-- **Acciones:** Abrir período, agregar miembro o gasto
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-05, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** rendir cuentas con pruebas.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Detalle de grupo            │
+│ ← Gastos con foto del respal │
 ├──────────────────────────────┤
-│ nombre                       │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** registro un gasto y tomo la foto → la foto queda unida al gasto.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay grupos. Tocá «Abrir período» para empezar. |
-| Con datos | Pestañas Miembros, Cuotas, Gastos y Resumen |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un gasto sin foto queda marcado sin respaldo.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Estado por familia — `app/estado-familia.tsx`
 
-### 2.3 Miembros
+**Qué muestra:** Página de consulta por familia.
 
-- **Archivo:** `app/miembros.tsx`
-- **Qué muestra:** Lista con estado de pago del período
-- **Acciones:** Agregar, editar, dar de baja
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** que cada familia consulte sola.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Miembros                    │
+│ ← Estado por familia         │
 ├──────────────────────────────┤
-│ nombre · grupo_id            │
-│ nombre · grupo_id            │
-│ nombre · grupo_id            │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** una familia abre su enlace → ve sus pagos y el saldo del grupo.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay miembros. Tocá «Agregar» para empezar. |
-| Con datos | Lista con estado de pago del período |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No muestra las deudas de otras familias.» |
+| Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Informe en PDF — `app/informe-en-pdf.tsx`
 
-### 2.4 Cuotas y deudores
+**Qué muestra:** Selector de período y compartir.
 
-- **Archivo:** `app/cuotas-y-deudores.tsx`
-- **Qué muestra:** Estado por miembro y total adeudado
-- **Acciones:** Marcar pagada, avisar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** presentar la rendición en la reunión.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Cuotas y deudores           │
+│ ← Informe en PDF             │
 ├──────────────────────────────┤
-│ periodo · miembro_id         │
-│ periodo · miembro_id         │
-│ periodo · miembro_id         │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** genero el informe del período → muestra ingresos, gastos, saldo y deudores.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay cuotas. Tocá «Marcar pagada» para empezar. |
-| Con datos | Estado por miembro y total adeudado |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «El saldo cuadra con ingresos menos gastos.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Recordatorios — `app/recordatorios.tsx`
 
-### 2.5 Gastos
+**Qué muestra:** Ajuste de días de aviso.
 
-- **Archivo:** `app/gastos.tsx`
-- **Qué muestra:** Lista con concepto, monto y fecha
-- **Acciones:** Registrar gasto
-- **Historias relacionadas:** HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** cobrar a tiempo.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Gastos                      │
+│ ← Recordatorios              │
 ├──────────────────────────────┤
-│ concepto · grupo_id          │
-│ concepto · grupo_id          │
-│ concepto · grupo_id          │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** una cuota está por vencer → recibo un aviso con los pendientes.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay gastos. Tocá «Registrar gasto» para empezar. |
-| Con datos | Lista con concepto, monto y fecha |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Al pagar todos se cancela el aviso.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.6 Rendición
-
-- **Archivo:** `app/rendicion.tsx`
-- **Qué muestra:** Ingresos, gastos y saldo del período
-- **Acciones:** Compartir PDF
-- **Historias relacionadas:** HU-01, HU-05, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Rendición                   │
-├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Ingresos, gastos y saldo del período |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Crear grupos con cuota y período**
-
-```
-defino cuota 30 Bs mensual  →  se crea el grupo y puedo agregar miembros
-```
-
-**HU-02 — Cargar miembros**
-
-```
-los agrego  →  se genera su cuota pendiente en el período activo
-```
-
-**HU-03 — Cobrar cuotas y ver deudores**
-
-```
-la marco pagada  →  el total cobrado sube y el miembro sale de deudores
-```
-
-**HU-04 — Avisar a deudores**
-
-```
-toco «Avisar»  →  se abre WhatsApp con el mensaje prellenado
-```
-
-**HU-05 — Registrar gastos**
-
-```
-lo registro con concepto «Material de limpieza»  →  el saldo baja en 200 Bs
-```
-
-**HU-06 — Rendición de cuentas en PDF**
-
-```
-toco «Rendición PDF»  →  se genera un PDF con ingresos, gastos y saldo y se abre el menú de compartir
-```
