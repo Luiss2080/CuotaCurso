@@ -15,7 +15,7 @@ import { InsigniaEstado } from '../colectas/Piezas';
 import { Text } from '../Texto';
 import { Aparece, BarraRanking, ContadorMonto, Hoja, IconoMarca, Pulsa, Separador, TituloSeccion } from '../ui';
 
-export function EstadoFamilia({ estado: e, oculto }: { estado: Estado; oculto?: boolean }) {
+export function EstadoFamilia({ estado: e, oculto, propio = true }: { estado: Estado; oculto?: boolean; propio?: boolean }) {
   const pal = usePaleta();
   const { esTablet } = useDiseno();
   const hoy = hoyISO();
@@ -36,13 +36,13 @@ export function EstadoFamilia({ estado: e, oculto }: { estado: Estado; oculto?: 
               </Text>
             </View>
           </View>
-          <Text className="text-[13.5px] text-gris">{e.totalDebe > 0 ? 'Te falta pagar' : 'Estás al día'}</Text>
+          <Text className="text-[13.5px] text-gris">{e.totalDebe > 0 ? (propio ? 'Te falta pagar' : 'Le falta pagar') : propio ? 'Estás al día' : 'Está al día'}</Text>
           <ContadorMonto valor={e.totalDebe} oculto={oculto} className={`font-extra text-[40px] tracking-[-1px] ${e.totalDebe > 0 ? 'text-deuda dark:text-deuda-claro' : 'text-exito dark:text-exito-claro'}`} numberOfLines={1} adjustsFontSizeToFit />
           <View className="flex-row gap-s">
             <View className="flex-1 flex-row items-center gap-s rounded-pildora bg-fondo px-[14px] py-[10px]">
               <Ionicons name="checkmark-done" size={20} color={pal.exito} />
               <View className="shrink">
-                <Text className="text-[12px] text-gris">Pagaste en total</Text>
+                <Text className="text-[12px] text-gris">{propio ? 'Pagaste en total' : 'Pagó en total'}</Text>
                 <Text className="font-extra text-[14.5px] text-tinta">{monto(e.totalPagado)}</Text>
               </View>
             </View>
@@ -60,7 +60,7 @@ export function EstadoFamilia({ estado: e, oculto }: { estado: Estado; oculto?: 
       <View className={esTablet ? 'flex-row items-start gap-l' : 'gap-l'}>
         <Aparece indice={1} className={esTablet ? 'flex-1' : undefined}>
           <Hoja className="gap-s">
-            <TituloSeccion titulo="Tus cuotas" subtitulo="Cada colecta del grupo y cuánto te falta" />
+            <TituloSeccion titulo={propio ? 'Tus cuotas' : 'Sus cuotas'} subtitulo={propio ? 'Cada colecta del grupo y cuánto te falta' : 'Cada colecta del grupo y cuánto le falta'} />
             {e.cuotas.length === 0 ? (
               <Text className="py-s text-[14px] text-gris">El grupo todavía no tiene colectas.</Text>
             ) : (
@@ -88,7 +88,7 @@ export function EstadoFamilia({ estado: e, oculto }: { estado: Estado; oculto?: 
 
         <Aparece indice={2} className={esTablet ? 'flex-1' : undefined}>
           <Hoja className="gap-xs">
-            <TituloSeccion titulo="Tus pagos" subtitulo="Toca uno para ver su recibo" />
+            <TituloSeccion titulo={propio ? 'Tus pagos' : 'Sus pagos'} subtitulo="Toca uno para ver su recibo" />
             {e.pagos.length === 0 ? (
               <Text className="py-s text-[14px] text-gris">Todavía no hay pagos registrados.</Text>
             ) : (

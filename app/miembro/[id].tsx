@@ -80,7 +80,7 @@ export default function DetalleMiembro() {
         <Aviso titulo="La familia ya no existe" mensaje="Puede que la hayan borrado." imagen={imagenes.vacios.busqueda} />
       ) : (
         <>
-          <EstadoFamilia estado={estado} oculto={ocultarMontos} />
+          <EstadoFamilia estado={estado} oculto={ocultarMontos} propio={false} />
           <Aparece indice={3}>
             <View className="gap-m">
               {estado.totalDebe > 0 && m.activo ? <BotonDegradado texto="Registrar pago" icono="cash-outline" onPress={() => router.push(`/pago?miembro=${miembroId}`)} /> : null}
