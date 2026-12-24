@@ -103,9 +103,7 @@ export default function Grupos() {
                         {g.institucion ? ` · ${g.institucion}` : ''}
                       </Text>
                     </View>
-                    <Pulsa onPress={() => void favorito(g)} accessibilityLabel={g.favorito ? `Quitar ${g.nombre} de favoritos` : `Marcar ${g.nombre} como favorito`} className="h-11 w-11 items-center justify-center rounded-pildora">
-                      <Ionicons name={g.favorito ? 'star' : 'star-outline'} size={22} color={g.favorito ? pal.aviso : pal.gris} />
-                    </Pulsa>
+                    <View className="w-11" />
                   </View>
                   <BarraRanking fraccion={esperado > 0 ? g.recaudado / esperado : 1} color={g.deuda > 0 ? pal.acento : pal.exito} retraso={i * 60} />
                   <View className="flex-row flex-wrap items-center gap-s">
@@ -113,6 +111,9 @@ export default function Grupos() {
                     <Insignia texto={`Saldo ${monto(g.saldo)}`} tono="marca" icono="wallet" />
                     {g.deuda > 0 ? <Insignia texto={`Por cobrar ${monto(g.deuda)}`} tono="deuda" icono="hourglass" /> : <Insignia texto="Al día" tono="exito" icono="checkmark-done" />}
                   </View>
+                </Pulsa>
+                <Pulsa onPress={() => void favorito(g)} accessibilityLabel={g.favorito ? `Quitar ${g.nombre} de favoritos` : `Marcar ${g.nombre} como favorito`} className="absolute right-m top-l h-11 w-11 items-center justify-center rounded-pildora">
+                  <Ionicons name={g.favorito ? 'star' : 'star-outline'} size={22} color={g.favorito ? pal.aviso : pal.gris} />
                 </Pulsa>
               </Aparece>
             );
