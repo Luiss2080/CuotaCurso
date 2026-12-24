@@ -3,7 +3,6 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { Image } from 'react-native';
 
-import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
 import { Aparece, BotonDegradado, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../src/components/ui';
 import { compartirTexto, elegirArchivoTexto } from '../src/lib/archivos';
@@ -17,7 +16,6 @@ import { espacios } from '../src/ui/tokens';
 /** Respaldo (F4-T2): guardar todos los grupos en un archivo y restaurarlos en otro teléfono. */
 export default function Respaldo() {
   const db = useSQLiteContext();
-  const { usuario } = useSesion();
   const { avisar, confirmar } = useDialogos();
   const [trabajando, setTrabajando] = useState<'exportar' | 'importar' | null>(null);
 
