@@ -52,7 +52,9 @@ Base SQLite local (expo-sqlite). La parte 1 describe **las tablas que ya existen
 
 ## 2. Cambios propuestos
 
-El SQL es una guía. Antes de aplicarlo, comparalo con las tablas actuales: si un concepto ya existe con otro nombre, reutilizalo en lugar de duplicarlo, y definí las referencias y valores por defecto.
+> **Aplicado** en la migración v2 de `src/db/schema.ts`. La tabla `cuotas` de la v1 no tenía uso, así que se reemplaza (DROP y CREATE) por `cuotas(grupo_id, concepto, monto, vence, aviso_id, nota, cerrada)`; además se agregan `pagos`, `ajustes`, `avisos_leidos`, `reclamos` y columnas en `grupos`, `miembros` y `gastos` (incluida `gastos.foto_uri`). Las cuentas viven en otra base (`cuotacurso-cuentas.db`).
+
+El SQL es una guía. Antes de aplicarlo, compáralo con las tablas actuales: si un concepto ya existe con otro nombre, reutilízalo en lugar de duplicarlo, y define las referencias y valores por defecto.
 
 ### HU-01 Cuotas y deudores
 

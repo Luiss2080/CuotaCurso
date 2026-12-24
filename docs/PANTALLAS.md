@@ -19,6 +19,8 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 - Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
 - Confirmación antes de borrar o anular.
 
+> **Hecho.** Las pantallas de la propuesta quedaron en: HU-01 `app/colecta.tsx`, `app/colecta/[id].tsx`, `app/pago.tsx`, `app/morosos.tsx`; HU-02 `app/gasto.tsx`, `app/gastos.tsx`; HU-03 `app/index.tsx` (rol familia) y `app/miembro/[id].tsx`; HU-04 `app/informe.tsx`; HU-05 `app/recordatorios.tsx` y `app/avisos.tsx`. Editar, borrar y buscar ya existen en grupos, familias, colectas, pagos y gastos.
+
 ## Pantallas ya programadas
 
 ### Lista principal — `app/index.tsx`

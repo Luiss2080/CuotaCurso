@@ -5,7 +5,7 @@ Rendición transparente: cada gasto con foto y cada familia ve su estado.
 ## Fase 0. Validación
 - [ ] Entrevistar a 5 posibles clientes (cursos, promociones y juntas vecinales)
 - [ ] Confirmar el problema y cuánto pagarían
-- [ ] Probar pantallas de muestra
+- [x] Probar pantallas de muestra (versión web, teléfono y tablet)
 
 ## Hecho
 - [x] Proyecto Expo, esquema SQLite y navegación
@@ -13,16 +13,16 @@ Rendición transparente: cada gasto con foto y cada familia ve su estado.
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Cuotas y deudores
-- [ ] Gastos con foto del respaldo
-- [ ] Estado por familia
+- [x] Cuotas y deudores
+- [x] Gastos con foto del respaldo
+- [x] Estado por familia
 
 ## Fase 3. Diferenciador
-- [ ] Informe en PDF
-- [ ] Recordatorios
+- [x] Informe en PDF
+- [x] Recordatorios
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

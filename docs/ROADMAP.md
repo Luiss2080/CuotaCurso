@@ -21,16 +21,16 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 
 ## Hitos
 
-### Hito 1 — Completar la base
+### Hito 1 — Completar la base — **Cumplido**
 **Demo:** Corrijo un registro mal cargado y lo veo actualizado al reabrir la app.
 
-### Hito 2 — Núcleo de la propuesta
+### Hito 2 — Núcleo de la propuesta — **Cumplido** (la familia entra con su cuenta; el enlace web queda pendiente)
 **Demo:** Cuando creo una cuota y marco pagos, veo pagado y pendiente por familia; cuando registro un gasto y tomo la foto, la foto queda unida al gasto; cuando una familia abre su enlace, ve sus pagos y el saldo del grupo.
 
-### Hito 3 — Diferenciador
+### Hito 3 — Diferenciador — **Cumplido**
 **Demo:** Cuando genero el informe del período, muestra ingresos, gastos, saldo y deudores; cuando una cuota está por vencer, recibo un aviso con los pendientes.
 
-### Hito 4 — Piloto y lanzamiento
+### Hito 4 — Piloto y lanzamiento — **Pendiente** (APK y piloto)
 **Demo:** Un cliente real la usa en su trabajo sin ayuda.
 
 ## Detalle por fase

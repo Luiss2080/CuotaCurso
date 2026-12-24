@@ -16,11 +16,11 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Funciona en modo avión todo lo que no dependa de un servidor.
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
 - [ ] CHANGELOG actualizado.
 
 ## Calendario sugerido

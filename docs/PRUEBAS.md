@@ -22,6 +22,8 @@ Las pruebas unitarias actuales cubren la validación de formularios. Cada regla 
 
 ## Casos de la propuesta
 
+> **Cubierto** con pruebas unitarias en `src/lib/__tests__/cuotas.test.ts` (RP-01, vencimientos, RP-05, RP-03 en el mensaje) y `src/lib/__tests__/rendicion.test.ts` (RP-02, RP-04, período, avisos), más un pase de capturas en web (teléfono y tablet).
+
 ### HU-01 Cuotas y deudores
 
 **Pruebas unitarias sugeridas**
