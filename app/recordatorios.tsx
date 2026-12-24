@@ -103,7 +103,7 @@ export default function Recordatorios() {
                             {c.concepto}
                           </Text>
                           <Text className="text-[12.5px] text-gris" numberOfLines={2}>
-                            {c.grupo} · {completa ? 'todos pagaron, sin aviso' : `faltan ${montoCorto(c.pendiente)} · aviso el ${dia ? fechaCorta(dia) : '—'}`}
+                            {c.grupo} · {completa ? 'todos pagaron, sin aviso' : `faltan ${montoCorto(c.pendiente)} · ${dia ? `aviso el ${fechaCorta(dia)}` : 'ya venció, recuérdales desde Morosos'}`}
                             {c.aviso_id ? ' · programado' : ''}
                           </Text>
                         </View>
