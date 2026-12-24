@@ -9,7 +9,7 @@ const CLAROS = {
   marca: { fondo: colores.suave, borde: colores.claro, texto: colores.secundario },
   exito: { fondo: '#DCFCE7', borde: '#BBF7D0', texto: '#15803D' },
   peligro: { fondo: '#FEE2E2', borde: '#FECACA', texto: '#B91C1C' },
-  neutro: { fondo: '#F5F5F4', borde: '#E7E5E4', texto: '#57534E' },
+  neutro: { fondo: '#F1F5F9', borde: '#E2E8F0', texto: '#475569' },
   deuda: { fondo: '#FFEDD5', borde: '#FED7AA', texto: '#C2410C' },
   aviso: { fondo: '#FEF3C7', borde: '#FDE68A', texto: '#B45309' },
   oscuro: { fondo: colores.oscuro, borde: colores.oscuro, texto: colores.blanco },
