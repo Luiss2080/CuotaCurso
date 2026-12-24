@@ -83,7 +83,9 @@ export default function Morosos() {
     >
       {grupos.length > 1 ? (
         <Aparece>
+          <Hoja relleno={espacios.l}>
           <Selector etiqueta="Grupo" icono="school" vacio="Todos los grupos" items={[{ id: 0, texto: 'Todos los grupos' }, ...grupos.map((g) => ({ id: g.id, texto: g.nombre }))]} valor={grupoId ?? 0} onCambiar={(v) => setGrupoId(v || null)} />
+          </Hoja>
         </Aparece>
       ) : null}
       {!lista ? (
