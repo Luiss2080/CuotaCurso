@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[💡 Propuesta](#-propuesta) · [📱 Capturas](#-capturas) · [🚀 Características](#-características) · [📝 Cómo se usa](#-cómo-se-usa) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -24,7 +24,15 @@
 
 Rendición transparente: cada gasto con foto y cada familia ve su estado.
 
-**Para:** Cursos, promociones y juntas vecinales · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** Cursos, promociones y juntas vecinales · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+
+## 📱 Capturas
+
+| Inicio | Formulario | Detalle |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" width="240" alt="Lista de registros de CuotaCurso"/> | <img src="docs/screenshots/nuevo.png" width="240" alt="Formulario para registrar grupo"/> | <img src="docs/screenshots/detalle.png" width="240" alt="Detalle de un registro de CuotaCurso"/> |
+
+Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
 
 ## 🚀 Características
 
@@ -33,11 +41,47 @@ Rendición transparente: cada gasto con foto y cada familia ve su estado.
 - Base de datos local SQLite y validaciones con pruebas.
 
 ### Planificado
+- [ ] Editar y borrar registros
 - [ ] Cuotas y deudores
 - [ ] Gastos con foto del respaldo
 - [ ] Estado por familia (requiere servidor)
 - [ ] Informe en PDF
 - [ ] Recordatorios
+
+## 📝 Cómo se usa
+
+1. En **Inicio**, toca **Registrar grupo** y completa el formulario.
+2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
+3. En el detalle se ve **total gastado** y se agregan: miembros, gastos.
+
+### Datos que registra
+
+**Grupo**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Nombre del curso o comité | Texto | Sí |
+| Cuota (Bs) | Número mayor que cero | Sí |
+
+**Miembros**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Nombre | Texto | Sí |
+| Teléfono | Texto | No |
+
+**Gastos**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Concepto | Texto | Sí |
+| Monto (Bs) | Número mayor que cero | Sí |
+
+### Reglas que aplica la app
+
+- El total gastado suma todos los gastos del grupo.
+- Se guarda la cuota del grupo, pero todavía no se registran pagos ni deudores.
+- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
 
 ## 🧰 Stack
 
