@@ -2,23 +2,59 @@
   "expo": {
     "name": "CuotaCurso",
     "slug": "cuotacurso",
+    "description": "Colectas de curso, comité o junta: monto por persona, quién pagó, morosos con recordatorio por WhatsApp, gastos con comprobante y rendición en PDF, sin conexión.",
     "scheme": "cuotacurso",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.cuotacurso"
     },
     "android": {
-      "package": "com.luiss2080.cuotacurso"
+      "package": "com.luiss2080.cuotacurso",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#9D174D"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#9D174D"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CuotaCurso usa tus fotos para adjuntar el comprobante de cada gasto.",
+          "cameraPermission": "CuotaCurso usa la cámara para fotografiar el comprobante de cada gasto."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#9D174D"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "CuotaCurso",
+      "themeColor": "#9D174D",
+      "backgroundColor": "#F8FAFC"
     }
   }
 }
