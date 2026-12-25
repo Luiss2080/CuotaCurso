@@ -47,14 +47,16 @@ export default function Informe() {
   const [generando, setGenerando] = useState(false);
 
   const cargar = useCallback(async () => {
-    setGrupos(await opcionesGrupos(db));
-    if (!desde || !hasta) return;
-    const e = validarPeriodo(desde, hasta);
+    const e = desde && hasta ? validarPeriodo(desde, hasta) : 'Elige las dos fechas del período';
     setError(e);
-    if (e) return setDatos(null);
-    setDatos(await datosRendicion(db, grupoId, desde, hasta));
+    setDatos(e || !desde || !hasta ? null : await datosRendicion(db, grupoId, desde, hasta));
   }, [db, grupoId, desde, hasta]);
 
+  useFocusEffect(
+    useCallback(() => {
+      void opcionesGrupos(db).then(setGrupos);
+    }, [db, setGrupos]),
+  );
   useFocusEffect(
     useCallback(() => {
       void cargar();
