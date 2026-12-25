@@ -78,3 +78,18 @@ Revisión de la versión completa (diciembre de 2026) contra el estilo CrucePass
 | Estilo CrucePass | Login con acceso rápido de prueba y redes con íconos reales | Hecho | `app/login.tsx`, `src/components/Redes.tsx` |
 | Estilo CrucePass | Responsive teléfono y tablet | Hecho | `src/ui/diseno.ts` (columnas y ancho útil) |
 | Estilo CrucePass | Imágenes generadas con Codex (42) | Hecho | `assets/images/`, `docs/IMAGENES-CODEX.md` |
+
+## Revisión final BRIEF7
+
+Recorrido en la web (puerto 8094) con Lucía (tesorera), Rosa (familia) y Ana (espacio vacío), en celular 412×915, claro y
+oscuro, contra las capturas de CrucePass. La tablet no se recorrió esta vez: la máquina estaba muy cargada y Metro tardó
+más de cuatro minutos por pantalla; queda pendiente. Sin errores de consola ni desbordes.
+
+- **Visto bien:** login con cabecera ilustrada, tarjeta, acceso rápido y redes reales; Inicio con saldo, accesos y colectas;
+  grupos, colecta, ficha de familia, registrar pago, gastos, morosos, rendición, estadísticas, historial, avisos, usuarios,
+  respaldo, cuenta, preferencias y recibo, todo legible en oscuro y con la marca rosa y ciruela; la familia solo ve su
+  estado; estados vacíos ilustrados con Ana.
+- **Acciones reales probadas:** alta de grupo (aparece en la lista) y respaldo descargado (`cuotacurso-respaldo-AAAA-MM-DD.json`).
+- **Corregido (bajo):** después de medianoche el saludo decía «Buenos días»; ahora antes de las 5 dice «Buenas noches»
+  (con su prueba).
+- **Resultado:** `tsc --noEmit` sin errores y `npm test` 31 de 31.
