@@ -48,5 +48,6 @@ describe('fechas', () => {
     expect(saludo(9)).toBe('Buenos días');
     expect(saludo(15)).toBe('Buenas tardes');
     expect(saludo(21)).toBe('Buenas noches');
+    expect(saludo(1)).toBe('Buenas noches');
   });
 });
