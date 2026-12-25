@@ -23,7 +23,7 @@ export default function Respaldo() {
     setTrabajando('exportar');
     try {
       const r = await crearRespaldo(db);
-      await compartirTexto(`autocuenta-respaldo-${hoyISO()}.json`, JSON.stringify(r), 'application/json');
+      await compartirTexto(`cuotacurso-respaldo-${hoyISO()}.json`, JSON.stringify(r), 'application/json');
       const n = resumenRespaldo(r);
       void avisar({ titulo: 'Respaldo listo', mensaje: `${n.grupos} grupos, ${n.familias} familias, ${n.colectas} colectas, ${n.pagos} pagos y ${n.gastos} gastos. Guárdalo en tu correo o en la nube.`, tipo: 'exito' });
     } catch (e) {
