@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
   <img src="https://img.shields.io/badge/NativeWind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="NativeWind 4" />
   <img src="https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite local" />
+  <img src="https://img.shields.io/badge/tests-31%20pasan-339933?style=for-the-badge&logo=jest&logoColor=white" alt="31 pruebas con Jest, todas en verde" />
   <img src="https://img.shields.io/github/actions/workflow/status/Luiss2080/CuotaCurso/ci.yml?branch=main&style=for-the-badge&label=CI" alt="Estado de CI" />
   <img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="licencia MIT" />
   <img src="https://img.shields.io/github/last-commit/Luiss2080/CuotaCurso?style=for-the-badge&color=0ea5e9" alt="Último commit" />
@@ -21,36 +22,31 @@
   </p>
 </div>
 
-**CuotaCurso** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
+**CuotaCurso** es una app móvil (Expo / React Native) para Android e iOS que funciona **sin conexión**: los datos quedan en el teléfono, en SQLite. Sirve para que la tesorería de un curso, comité, promoción o junta vecinal cobre cuotas por familia, registre pagos completos o en partes, avise a los morosos por WhatsApp, guarde cada gasto con la foto de su comprobante y presente una rendición de cuentas en PDF y CSV. Cada familia entra con su propia cuenta y ve solo lo suyo.
 
-**Para:** tesorerías de cursos, comités, promociones y juntas vecinales · **Estado:** versión completa, sin piloto todavía.
+**Para:** tesorerías de cursos, comités, promociones y juntas vecinales · **Estado:** funcional y revisado en el navegador; sin piloto con clientes todavía. **No** tiene servidor ni sincronización entre teléfonos (ver [limitaciones](#-lo-que-todavía-no-existe)).
 
 ## 🎬 Vista rápida
 
-Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+<p align="center">
+  <img src="docs/screenshots/inicio.png" width="85%" alt="Inicio de la tesorera con el saldo de sus grupos en bolivianos, lo que falta por cobrar, accesos a colecta, pago y gasto, y las colectas abiertas con su avance" />
+</p>
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/login.png" width="240" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/inicio.png" width="240" alt="Inicio del tesorero"><br><sub>Inicio del tesorero</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/colecta.png" width="240" alt="Colecta por familia"><br><sub>Colecta por familia</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/morosos.png" width="240" alt="Morosos"><br><sub>Morosos</sub></td>
- </tr>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/pago.png" width="240" alt="Registrar pago"><br><sub>Registrar pago</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/gasto.png" width="240" alt="Gasto con foto"><br><sub>Gasto con foto</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/informe.png" width="240" alt="Rendición de cuentas"><br><sub>Rendición de cuentas</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/inicio-oscuro.png" width="240" alt="Inicio, tema oscuro"><br><sub>Inicio, tema oscuro</sub></td>
- </tr>
-</table>
+<sub>Capturas reales de la versión web de la app (`npm run web`, Chromium headless) a tamaño de celular, 390×844 con densidad ×2, con los datos de ejemplo ficticios de desarrollo. Los textos con «…» son recortes de la propia interfaz.</sub>
 
-En tablet:
+| Colecta con su estado por familia | Morosos con aviso por WhatsApp |
+|---|---|
+| <img src="docs/screenshots/colecta.png" width="340" alt="Colecta Material del aula con el monto recaudado, barra de avance, botón Registrar pago y la lista de familias que pagaron, pagaron en parte o deben" /> | <img src="docs/screenshots/morosos.png" width="340" alt="Pantalla de morosos con el total por cobrar, familias con su deuda y el botón de WhatsApp para cada recordatorio" /> |
+| **Gastos con comprobante** | **Rendición de cuentas** |
+| <img src="docs/screenshots/gastos.png" width="340" alt="Lista de gastos con filtros por comprobante y categoría, y cada gasto marcado con foto o sin respaldo" /> | <img src="docs/screenshots/informe.png" width="340" alt="Rendición de cuentas con saldo inicial, ingresos, gastos y saldo final del período" /> |
+| **Estadísticas** | **Grupos** |
+| <img src="docs/screenshots/estadisticas.png" width="340" alt="Estadísticas con lo recaudado, gastos, diferencia, porcentaje de cobranza y gráfico de barras por mes" /> | <img src="docs/screenshots/grupos.png" width="340" alt="Lista de grupos con buscador, familias, saldo y monto por cobrar de cada uno" /> |
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/tablet-inicio.png" width="420" alt="Inicio"><br><sub>Inicio</sub></td>
- </tr>
-</table>
+**Más pantallas (390×844)**
+
+| Inicio de sesión | Tema oscuro | Vista de una familia |
+|---|---|---|
+| <img src="docs/screenshots/movil-login.png" width="260" alt="Inicio de sesión con usuario, contraseña y acceso rápido de prueba por rol" /> | <img src="docs/screenshots/movil-inicio-oscuro.png" width="260" alt="Inicio de la tesorera en tema oscuro con saldo, accesos y colectas abiertas" /> | <img src="docs/screenshots/movil-familia.png" width="260" alt="Cuenta de familia que ve lo que le falta pagar, lo pagado y sus cuotas por colecta" /> |
 
 ```text
 Grupo y familias → colecta → pagos con recibo → morosos y recordatorios
@@ -103,9 +99,9 @@ flowchart LR
    ```bash
    npx expo start
    ```
-3. O mírala en el navegador.
+3. O mírala en el navegador (la primera compilación tarda cerca de un minuto).
    ```bash
-   npm run web    # http://localhost:8094
+   npm run web    # http://localhost:8094 (puerto fijo del script)
    ```
 
 Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
@@ -113,10 +109,12 @@ Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES
 ## 🧪 Pruebas
 
 ```bash
-npm test
-npx tsc --noEmit
-npm run lint
+npm test            # Jest: 6 suites, 31 pruebas (cuotas, formato, rendición, escala, paleta y preferencias)
+npx tsc --noEmit    # tipos
+npm run lint        # ESLint (expo lint)
 ```
+
+Última ejecución local: 31 de 31 pruebas en verde, `tsc` y `lint` sin errores. Las pruebas cubren la lógica pura de `src/lib` y `src/ui`; las pantallas se revisan a mano en el navegador. El CI de GitHub Actions corre `tsc` y `jest`.
 
 ## 🔒 Seguridad
 
@@ -128,7 +126,9 @@ npm run lint
 ## 🚧 Lo que todavía no existe
 
 - Enlace web público por familia (necesita servidor): hoy la familia entra con su propia cuenta en el teléfono.
-- APK, prueba en un teléfono real y piloto con clientes.
+- Prueba en un teléfono real y piloto con clientes: hasta ahora se verificó en el navegador (hay un APK de preview en `apk/`, sin probar en dispositivo).
+- Pruebas automáticas de las pantallas y de la base de datos (hoy solo hay de la lógica pura).
+- Sincronización entre dispositivos: cada teléfono tiene su propia base.
 
 📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
 
