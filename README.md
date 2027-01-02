@@ -82,6 +82,38 @@ flowchart LR
 - Lógica de negocio pura en `src/lib/` (con pruebas), consultas en `src/db/` y componentes en `src/components/`.
 - Imágenes de marca e ilustraciones en `assets/images/` ([prompts](docs/IMAGENES-CODEX.md)).
 
+<details>
+<summary><b>Módulos</b></summary>
+
+| Módulo | Ubicación | Qué contiene |
+|---|---|---|
+| Pantallas | `app/` | Rutas de Expo Router: inicio, colectas, gastos, morosos, informe, recordatorios, usuarios, respaldo, ajustes y ayuda |
+| Componentes | `src/components/` | Colectas, familia, gastos, grupo, informe, inicio y piezas de interfaz |
+| Base de datos | `src/db/` | Esquema, migraciones y consultas (cuentas, cuotas, gastos, grupos, miembros, avisos, reportes) |
+| Lógica de negocio | `src/lib/` | Cuotas, rendición, avisos, respaldo, roles, validación y formato, con pruebas en `__tests__` |
+| Diseño | `src/ui/` | Paleta, escala, categorías, imágenes y notificaciones |
+
+</details>
+
+<details>
+<summary><b>Estructura de carpetas</b></summary>
+
+```text
+CuotaCurso/
+├── app/          # Pantallas (Expo Router)
+├── src/
+│   ├── components/
+│   ├── db/
+│   ├── lib/
+│   └── ui/
+├── assets/       # Imágenes de marca e ilustraciones
+├── docs/         # Especificación, plan, pruebas y capturas
+├── android/      # Proyecto nativo
+└── package.json
+```
+
+</details>
+
 ## 🚀 Inicio rápido
 
 | Requisito | Versión |
@@ -105,6 +137,15 @@ flowchart LR
    ```
 
 Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
+
+<details>
+<summary><b>Variables de entorno</b></summary>
+
+No se necesitan claves ni servicios externos. Solo existe una variable opcional (nombre únicamente):
+
+- `EXPO_PUBLIC_DEMO`
+
+</details>
 
 ## 🧪 Pruebas
 
